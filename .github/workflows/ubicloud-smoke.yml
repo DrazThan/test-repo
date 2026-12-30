@@ -1,0 +1,29 @@
+name: Ubicloud runner smoke test
+
+on:
+  push:
+    branches: [codex/ubicloud-runner-smoke]
+
+permissions: {}
+
+jobs:
+  ubicloud:
+    runs-on: ubicloud-standard-2
+    timeout-minutes: 2
+    steps:
+      - name: Check runner and operating system
+        run: |
+          printf 'Runner: %s\n' "$RUNNER_NAME"
+          uname -sm
+          nproc
+          free -m
+          test "$RUNNER_OS" = Linux
+  github-control:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify GitHub-hosted control
+        run: |
+          printf 'Runner: %s\n' "$RUNNER_NAME"
+          uname -sm
+          test "$RUNNER_OS" = Linux
